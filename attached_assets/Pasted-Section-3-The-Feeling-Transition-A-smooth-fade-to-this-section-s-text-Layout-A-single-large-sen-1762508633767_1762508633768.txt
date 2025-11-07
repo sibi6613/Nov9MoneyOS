@@ -1,0 +1,30 @@
+Section 3: The Feeling
+Transition: A smooth fade to this section's text.
+Layout: A single, large sentence centered on the screen. It should feel like an impactful quote.
+Text: "We didn't plan to build a fintech product. We just wanted to stop feeling lost every month."
+
+Section 4: Features Showcase
+Transition: As the user scrolls, the quote fades and a grid of interactive cards animates into view.
+Layout: A grid of dark, glass-morphic cards, with relevant video visuals along with an accompanying text. The first card is on the right with text on the left. Then the horizontal layout for the card and the text is switched for the following cards (second card is on the left, with text on the right, and so on.) When the user's mouse hovers over a card, the accompanying visual should subtly zoom.
+Card 1:
+Title: Track your net worth.
+Subtitle: All your bank accounts, credit cards, and investments in one place.
+Visual: A short, looping video showing a beautiful, consolidated dashboard with dynamically updating charts.
+
+
+Card 2:
+Title: Manage shared expenses like a pro.
+Subtitle: Never add expenses manually! Just speak or tap an existing transaction. 
+Visual: A short, looping video showing a voice query in a chat interface “Split yesterday's dinner with the 'Board Games' group” where the next message from the other party reads “Gotcha! I’ve split the INR 8000 bill from Zero40 among the group and your share is INR 1600.”
+
+
+Card 3:
+Title: Stay on top of your financial goals.
+Subtitle: Understand how your unplanned expenses impact your goals.
+Visual: A short, looping video showing a voice query "Can I afford those Jordans right now?", followed by the app responding “Buying these Jordans now will delay your Europe trip by 3 months. Or you could contribute an additional 10,000 every month to make up for it.”
+
+
+Card 4:
+Title: See where your money is going.
+Subtitle: Get a clear picture, not 10 apps and a million spreadsheets.
+Visual: A voice command "Show me my spending last month" generates a beautiful, interactive sunburst chart breaking down spending by category.
