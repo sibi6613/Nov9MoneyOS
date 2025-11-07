@@ -3,7 +3,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, AlertCircle } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
 
 interface WaitlistDialogProps {
   open: boolean;
@@ -14,22 +15,30 @@ export default function WaitlistDialog({ open, onOpenChange }: WaitlistDialogPro
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setError(null);
     
-    await new Promise(resolve => setTimeout(resolve, 800));
-    
-    console.log("Waitlist signup:", email);
-    setSubmitted(true);
-    setIsSubmitting(false);
-    
-    setTimeout(() => {
-      setSubmitted(false);
-      setEmail("");
-      onOpenChange(false);
-    }, 3000);
+    try {
+      const response = await apiRequest("POST", "/api/waitlist", { email });
+      await response.json();
+      
+      setSubmitted(true);
+      
+      setTimeout(() => {
+        setSubmitted(false);
+        setEmail("");
+        onOpenChange(false);
+      }, 3000);
+    } catch (err: any) {
+      const errorMessage = err.message || "Failed to join waitlist. Please try again.";
+      setError(errorMessage);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -58,6 +67,13 @@ export default function WaitlistDialog({ open, onOpenChange }: WaitlistDialogPro
                   data-testid="input-email"
                 />
               </div>
+              
+              {error && (
+                <div className="flex items-center gap-2 p-3 rounded-lg bg-destructive/10 text-destructive" data-testid="error-message">
+                  <AlertCircle className="w-5 h-5 flex-shrink-0" />
+                  <p className="text-sm">{error}</p>
+                </div>
+              )}
               
               <Button
                 type="submit"
