@@ -1,5 +1,6 @@
 import { useState } from "react";
 import HeroSection from "@/components/HeroSection";
+import CoreValueSection from "@/components/CoreValueSection";
 import WaitlistDialog from "@/components/WaitlistDialog";
 import Footer from "@/components/Footer";
 
@@ -9,6 +10,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       <HeroSection onJoinWaitlist={() => setWaitlistOpen(true)} />
+      <CoreValueSection />
       <Footer />
       <WaitlistDialog open={waitlistOpen} onOpenChange={setWaitlistOpen} />
     </div>
